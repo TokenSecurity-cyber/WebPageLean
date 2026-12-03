@@ -76,5 +76,62 @@
     status.textContent = 'Abrimos tu aplicación de correo con el mensaje listo para enviar.';
   });
 
+  // Parallax: each [data-parallax] element moves at its own speed while scrolling.
+  // Positive speeds lag behind the scroll (background), negative ones run ahead (foreground).
+  // Elements with data-anchor="top" are measured from the top of the page (hero layers);
+  // the rest are centred on the viewport so they rest in place when centred on screen.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const layers = [...document.querySelectorAll('[data-parallax]')].map((el) => ({
+    el,
+    speed: parseFloat(el.dataset.parallax) || 0,
+    top: el.dataset.anchor === 'top',
+    center: 0,
+    height: 0,
+  }));
+  const heroFade = document.querySelector('[data-hero-fade]');
+  let vh = window.innerHeight;
+  let intensity = 1;
+  let ticking = false;
+
+  const measure = () => {
+    vh = window.innerHeight;
+    intensity = window.innerWidth < 640 ? 0.55 : 1;
+    layers.forEach((l) => l.el.style.setProperty('--py', '0px'));
+    layers.forEach((l) => {
+      const r = l.el.getBoundingClientRect();
+      l.center = r.top + window.scrollY + r.height / 2;
+      l.height = r.height;
+    });
+    render();
+  };
+
+  const render = () => {
+    ticking = false;
+    if (reduceMotion.matches) return;
+    const y = window.scrollY;
+    const mid = y + vh / 2;
+    layers.forEach((l) => {
+      // Skip layers far outside the viewport.
+      if (Math.abs(mid - l.center) > vh + l.height) return;
+      const offset = (l.top ? y : mid - l.center) * l.speed * intensity;
+      l.el.style.setProperty('--py', `${offset.toFixed(1)}px`);
+    });
+    if (heroFade) heroFade.style.setProperty('--hero-fade', Math.max(0, 1 - y / (vh * 0.6)).toFixed(3));
+  };
+
+  const requestRender = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  };
+
+  window.addEventListener('scroll', requestRender, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) layers.forEach((l) => l.el.style.setProperty('--py', '0px'));
+    measure();
+  });
+  measure();
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

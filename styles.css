@@ -180,7 +180,39 @@ p:last-child { margin-bottom: 0; }
 @keyframes fade { to { opacity: 1; } }
 
 /* ============ Sections ============ */
-.section { padding: var(--section-y) 0; }
+.section { padding: var(--section-y) 0; position: relative; overflow: clip; }
+.section > .wrap { position: relative; z-index: 1; }
+
+/* ============ Parallax ============ */
+[data-parallax] { translate: 0 var(--py, 0px); will-change: translate; }
+[data-hero-fade] { opacity: var(--hero-fade, 1); }
+
+.deco { position: absolute; z-index: 0; pointer-events: none; }
+.deco-ring {
+  width: clamp(320px, 42vw, 620px); aspect-ratio: 1; right: -12%; top: -8%;
+  border-radius: 50%; border: clamp(28px, 4vw, 56px) solid rgba(243,182,31,.16);
+}
+.deco-lines { inset: 10% 0 auto; width: 100%; height: 80%; }
+.deco-lines path { fill: none; stroke: rgba(243,182,31,.26); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.deco-lines path + path { stroke: rgba(255,255,255,.12); stroke-dasharray: 6 8; }
+.deco-waves {
+  width: clamp(420px, 55vw, 820px); aspect-ratio: 1; left: -22%; bottom: -30%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 34px, rgba(28,36,72,.06) 34px 36px);
+}
+.deco-dots {
+  width: 46%; height: 70%; right: -4%; top: 4%;
+  background: radial-gradient(rgba(28,36,72,.16) 2px, transparent 2.5px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(200deg, #000 20%, transparent 75%);
+          mask-image: linear-gradient(200deg, #000 20%, transparent 75%);
+}
+.deco-trend { width: clamp(220px, 26vw, 380px); height: auto; right: -3%; top: 8%; }
+.deco-trend path { fill: none; stroke: rgba(243,182,31,.28); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.deco-rings {
+  width: clamp(380px, 50vw, 760px); aspect-ratio: 1; left: -14%; bottom: -40%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 46px, rgba(28,36,72,.1) 46px 49px);
+}
 .section-head {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end;
   margin-bottom: clamp(44px, 6vw, 72px);
@@ -190,7 +222,7 @@ p:last-child { margin-bottom: 0; }
 /* Perfil */
 .perfil { background: var(--paper); }
 .perfil-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
-.portrait { position: sticky; top: 110px; }
+.portrait { position: relative; }
 .portrait-frame {
   aspect-ratio: 4 / 5; border-radius: var(--radius-m); overflow: hidden; position: relative;
   background:
@@ -273,6 +305,7 @@ p:last-child { margin-bottom: 0; }
   transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
 .book:hover .cover { transform: translateY(-6px) rotate(-.6deg); }
+.cover[data-parallax] { will-change: translate, transform; }
 .cover-title { font-family: var(--display); font-weight: 900; font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: .9; position: relative; z-index: 1; }
 .cover-author { font-weight: 600; font-size: .9rem; position: relative; z-index: 1; }
 .cover-a { background: var(--indigo); color: var(--white); }
@@ -374,7 +407,7 @@ p:last-child { margin-bottom: 0; }
 
   .section-head { grid-template-columns: 1fr; align-items: start; }
   .perfil-grid, .contacto-grid { grid-template-columns: 1fr; }
-  .portrait { position: static; max-width: 420px; }
+  .portrait { max-width: 420px; }
   .services { grid-template-columns: repeat(2, 1fr); }
   .service:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
   .service:nth-child(2n) { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.18); }
@@ -398,6 +431,7 @@ p:last-child { margin-bottom: 0; }
   .talks-cta { padding: 26px 22px; }
   .talks-cta .btn { width: 100%; }
   .books { grid-template-columns: 1fr; max-width: 360px; }
+  .books [data-parallax] { translate: none; }
   .timeline li { grid-template-columns: 1fr; gap: 8px; }
   .channels li { grid-template-columns: 1fr; gap: 2px; }
   .footer-copy { margin-left: 0; }
@@ -405,6 +439,8 @@ p:last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  [data-parallax] { translate: none; will-change: auto; }
+  [data-hero-fade] { opacity: 1; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
   .hero-chart .line { stroke-dashoffset: 0; }
   .hero-chart .area, .chart-end { opacity: 1; }
