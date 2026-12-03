@@ -80,7 +80,6 @@
   // Positive speeds lag behind the scroll (background), negative ones run ahead (foreground).
   // Elements with data-anchor="top" are measured from the top of the page (hero layers);
   // the rest are centred on the viewport so they rest in place when centred on screen.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const layers = [...document.querySelectorAll('[data-parallax]')].map((el) => ({
     el,
     speed: parseFloat(el.dataset.parallax) || 0,
@@ -107,7 +106,6 @@
 
   const render = () => {
     ticking = false;
-    if (reduceMotion.matches) return;
     const y = window.scrollY;
     const mid = y + vh / 2;
     layers.forEach((l) => {
@@ -127,10 +125,6 @@
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   if (document.fonts) document.fonts.ready.then(measure);
-  reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches) layers.forEach((l) => l.el.style.setProperty('--py', '0px'));
-    measure();
-  });
   measure();
 
   document.getElementById('year').textContent = new Date().getFullYear();

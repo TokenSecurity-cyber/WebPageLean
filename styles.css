@@ -439,8 +439,6 @@ p:last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  [data-parallax] { translate: none; will-change: auto; }
-  [data-hero-fade] { opacity: 1; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
   .hero-chart .line { stroke-dashoffset: 0; }
   .hero-chart .area, .chart-end { opacity: 1; }
