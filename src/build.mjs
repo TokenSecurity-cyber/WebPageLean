@@ -1,4 +1,4 @@
-// Generador estático: node src/build.mjs  →  public/
+// Generador estático: node src/build.mjs  →  public/   (OUT=docs para GitHub Pages)
 // BASE=/subcarpeta node src/build.mjs  si el sitio no se sirve desde la raíz del dominio.
 import { mkdir, writeFile, rm, cp } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import * as C from './content.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const out = join(root, 'public');
+const OUT = process.env.OUT || 'public';
+const out = join(root, OUT);
 const BASE = (process.env.BASE || '').replace(/\/$/, '');
 const u = (p) => (p.startsWith('/') ? BASE + p : p);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -483,5 +484,6 @@ for (const p of pages) {
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
 const urls = pages.filter((p) => !p.file).map((p) => `<url><loc>${C.site.url}${p.path}</loc></url>`).join('');
 await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
+await writeFile(join(out, '.nojekyll'), '');
 await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.site.url}/sitemap.xml\n`);
-console.log(`Generadas ${pages.length} páginas en public/`);
+console.log(`Generadas ${pages.length} páginas en ${OUT}/${BASE ? ` (base ${BASE})` : ''}`);

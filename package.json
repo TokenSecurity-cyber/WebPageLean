@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs",
-    "serve": "npx --yes serve public"
+    "serve": "npx --yes serve public",
+    "build:pages": "OUT=docs BASE=/WebPageLean node src/build.mjs"
   }
 }
