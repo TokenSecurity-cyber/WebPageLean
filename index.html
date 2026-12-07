@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leandro Fagúndez — Estratega político digital</title>
+  <meta name="description" content="Leandro Fagúndez, estratega político digital. Estrategia digital para campañas electorales y comunicación de gobierno.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leandro Fagúndez — Estratega político digital">
+  <meta property="og:description" content="Leandro Fagúndez, estratega político digital. Estrategia digital para campañas electorales y comunicación de gobierno.">
+  <meta property="og:locale" content="es_UY">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body class="con-portada">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 16 16"><path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" fill="currentColor"/></symbol>
+  <symbol id="i-silencio" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5M13 3.8a6 6 0 0 1 0 8.4" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+</svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="./" aria-label="Leandro Fagúndez — Inicio">
+      <span class="marca__sello" aria-hidden="true">LF</span>
+      <span>Leandro Fagúndez</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+          <li><a href="quien-soy/">Perfil</a></li>
+          <li><a href="que-hago/">Consultoría</a></li>
+          <li><a href="conferencias/">Conferencias</a></li>
+          <li><a href="libros/">Libros</a></li>
+          <li><a href="trayectoria/">Trayectoria</a></li>
+          <li><a href="contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-movil">
+      <span class="menu-boton__texto">Menú</span>
+      <span class="menu-boton__icono" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="menu-movil" id="menu-movil" aria-hidden="true">
+  <nav aria-label="Principal (móvil)">
+    <ul>
+      <li><a href="quien-soy/">Perfil<span>01</span></a></li>
+      <li><a href="que-hago/">Consultoría<span>02</span></a></li>
+      <li><a href="conferencias/">Conferencias<span>03</span></a></li>
+      <li><a href="libros/">Libros<span>04</span></a></li>
+      <li><a href="trayectoria/">Trayectoria<span>05</span></a></li>
+      <li><a href="contacto/">Contacto<span>06</span></a></li>
+    </ul>
+  </nav>
+  <p class="menu-movil__pie">Estrategia digital para campañas electorales y comunicación de gobierno.</p>
+</div>
+
+<main id="contenido">
+  <section class="portada" data-portada aria-label="Video de presentación">
+    <picture>
+      <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/fotograma-v.svg">
+      <img class="portada__fotograma" src="assets/img/fotograma-h.svg" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+    <!-- Reemplazar por los montajes reales (horizontal 16:9 y vertical 9:16), en silencio y con voz. -->
+    <video class="portada__medio" playsinline muted loop preload="none" aria-label="Montaje de 15 segundos: preparación, mesa de trabajo e intervención en escena"
+      data-silencio-h="assets/video/apertura-h.mp4"
+      data-silencio-v="assets/video/apertura-v.mp4"
+      data-voz-h="assets/video/apertura-voz-h.mp4"
+      data-voz-v="assets/video/apertura-voz-v.mp4">
+      <track kind="subtitles" srclang="es" label="Español" src="assets/video/subtitulos.vtt">
+    </video>
+    <div class="portada__subtitulos" aria-live="polite"></div>
+
+    <div class="portada__pie">
+      <div class="contenedor portada__fila">
+        <div class="firma">
+          <h1 class="firma__nombre">Leandro Fagúndez</h1>
+          <p class="firma__especialidad">Estratega político digital</p>
+        </div>
+        <div class="controles">
+          <button class="control" type="button" data-pausa hidden aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-play"></use></svg><span class="control__texto">Reproducir</span>
+          </button>
+          <button class="control" type="button" data-sonido hidden aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-silencio"></use></svg><span class="control__texto">Sonido</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <span class="portada__desliza" aria-hidden="true">Desplazar</span>
+  </section>
+
+  <section class="seccion" aria-labelledby="presentacion-titulo">
+    <div class="contenedor">
+      <div class="reticula">
+        <div class="presentacion__frase revelar">
+          <p class="rotulo">Estratega político digital</p>
+          <h2 id="presentacion-titulo" class="titulo-seccion">Estrategia digital para campañas electorales y comunicación de gobierno.</h2>
+        </div>
+        <div class="presentacion__bio texto revelar">
+          <p>Trabajo con equipos de campaña y de gobierno para entender cómo se forma la conversación pública, definir una estrategia de comunicación y coordinar su ejecución.</p>
+          <p class="mt-s"><a class="enlace" href="quien-soy/">Conocer el perfil</a></p>
+        </div>
+      </div>
+
+      <div class="areas revelar" role="list">
+        <article class="area" role="listitem">
+          <span class="area__num">01 · Campañas electorales</span>
+          <h3 class="titulo-tarjeta">Narrativa y estrategia</h3>
+          <p>Auditoría del entorno digital, lectura de audiencias, definición de mensajes y coordinación de contenidos.</p>
+        </article>
+        <article class="area" role="listitem">
+          <span class="area__num">02 · Comunicación de gobierno</span>
+          <h3 class="titulo-tarjeta">Gestión y ciudadanía</h3>
+          <p>Diagnóstico de la comunicación institucional, prioridades de gestión y planificación de contenidos.</p>
+        </article>
+        <article class="area" role="listitem">
+          <span class="area__num">03 · Investigación digital</span>
+          <h3 class="titulo-tarjeta">Escucha y análisis</h3>
+          <p>Seguimiento de conversaciones públicas y lectura de datos para decidir qué atender, cómo y cuándo.</p>
+        </article>
+      </div>
+      <p class="mt-m revelar"><a class="enlace" href="que-hago/">Ver áreas de trabajo</a></p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--tono" aria-labelledby="actividad-titulo">
+    <div class="contenedor">
+      <div class="encabezado revelar">
+        <div>
+          <p class="rotulo">Actividad pública</p>
+          <h2 id="actividad-titulo" class="titulo-seccion">Conferencias, libros<br>y trayectoria.</h2>
+        </div>
+      </div>
+      <div class="destinos mt-l revelar">
+        <a class="destino destino--ancho" href="conferencias/">
+          <div>
+            <span class="destino__rotulo">Conferencias</span>
+            <h3 class="mt-s">Campañas, algoritmos y poder</h3>
+            <p>Temas, video destacado y ficha para organizadores. Archivo de Cumbre Montevideo y WAR ROOM Buenos Aires.</p>
+          </div>
+          <span class="destino__flecha" aria-hidden="true"><svg width="16" height="16"><use href="#i-flecha"></use></svg></span>
+        </a>
+        <a class="destino destino--ancho" href="libros/">
+          <div>
+            <span class="destino__rotulo">Libros</span>
+            <h3 class="mt-s">De la pantalla al poder</h3>
+            <p>Cómo las plataformas digitales inciden en la política. Y en preparación: <em>Del algoritmo al poder</em>.</p>
+          </div>
+          <span class="destino__flecha" aria-hidden="true"><svg width="16" height="16"><use href="#i-flecha"></use></svg></span>
+        </a>
+        <a class="destino" href="trayectoria/">
+          <div>
+            <span class="destino__rotulo">Trayectoria</span>
+            <h3 class="mt-s">Reconocimientos y premios</h3>
+          </div>
+          <span class="destino__flecha" aria-hidden="true"><svg width="16" height="16"><use href="#i-flecha"></use></svg></span>
+        </a>
+        <a class="destino" href="quien-soy/">
+          <div>
+            <span class="destino__rotulo">Perfil</span>
+            <h3 class="mt-s">Quién soy</h3>
+          </div>
+          <span class="destino__flecha" aria-hidden="true"><svg width="16" height="16"><use href="#i-flecha"></use></svg></span>
+        </a>
+        <a class="destino" href="contacto/">
+          <div>
+            <span class="destino__rotulo">Contacto</span>
+            <h3 class="mt-s">Escribir un mensaje</h3>
+          </div>
+          <span class="destino__flecha" aria-hidden="true"><svg width="16" height="16"><use href="#i-flecha"></use></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<section class="seccion" aria-labelledby="cta-titulo">
+  <div class="contenedor cta revelar">
+    <p class="rotulo">Contacto</p>
+    <h2 id="cta-titulo">Conversemos sobre tu próximo desafío.</h2>
+    
+    <div class="cta__acciones">
+      <a class="boton" href="contacto/?motivo=consultoria">Consultar por un proyecto</a>
+      <a class="boton boton--borde" href="contacto/?motivo=conferencias">Invitar a una conferencia</a>
+      <a class="boton boton--borde" href="contacto/?motivo=prensa">Prensa y libros</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__grid">
+      <div>
+        <a class="pie__marca" href="./">Leandro Fagúndez</a>
+        <p class="pie__lema">La estrategia detrás de la política.</p>
+      </div>
+      <nav aria-label="Secciones">
+        <h2>Sitio</h2>
+        <ul>
+          <li><a href="quien-soy/">Perfil</a></li>
+          <li><a href="que-hago/">Consultoría</a></li>
+          <li><a href="conferencias/">Conferencias</a></li>
+          <li><a href="libros/">Libros</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Trayectoria">
+        <h2>Trayectoria</h2>
+        <ul>
+          <li><a href="trayectoria/#reconocimientos">Reconocimientos</a></li>
+          <li><a href="trayectoria/#premios">Premios</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="contacto/">Escribir un mensaje</a></li>
+          <!-- Perfiles oficiales: reemplazar «#» por las URL confirmadas -->
+          <li><a href="#" rel="me noopener">LinkedIn</a></li>
+          <li><a href="#" rel="me noopener">X</a></li>
+          <li><a href="#" rel="me noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>© <span data-anio>2026</span> Leandro Fagúndez</span>
+      <span>Perfil · Consultoría · Conferencias · Libros · Trayectoria</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
