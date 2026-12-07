@@ -1,0 +1,9 @@
+{
+  "name": "leandro-fagundez-sitio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "npx --yes serve public"
+  }
+}
